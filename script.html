@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magic Bus FAQ Chatbot</title>
+
+<style>
+body { font-family: Arial, sans-serif; margin:0; background:#f4f6f9; }
+
+/* Chatbot Container */
+#chatbot { position: fixed; bottom: 20px; right: 20px; width: 340px; }
+
+/* Header */
+#chat-header {
+  background:#667eea;
+  color:white;
+  padding:12px;
+  border-radius:18px;
+  text-align:center;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+/* Chat Body */
+#chat-body {
+  display:none;
+  background:white;
+  border:1px solid #ccc;
+  height:360px;
+  overflow-y:auto;
+  padding:10px;
+  border-radius:15px 15px 0 0;
+}
+
+/* Input Area */
+#chat-input {
+  display:none;
+  border:1px solid #ccc;
+  border-top:none;
+}
+#chat-input input {
+  width:75%;
+  padding:10px;
+  border:none;
+}
+#chat-input button {
+  width:25%;
+  padding:10px;
+  border:none;
+  background:#667eea;
+  color:white;
+}
+
+/* Message Bubbles */
+.message { display:flex; margin:8px 0; }
+.user-bubble {
+  margin-left:auto;
+  background:#667eea;
+  color:white;
+  padding:8px 12px;
+  border-radius:18px 18px 0 18px;
+  max-width:75%;
+}
+.bot-bubble {
+  margin-right:auto;
+  background:#e9e9e9;
+  color:#333;
+  padding:8px 12px;
+  border-radius:18px 18px 18px 0;
+  max-width:75%;
+}
+</style>
+</head>
+
+<body>
+
+<h2 style="text-align:center;padding:30px;">Magic Bus Help Assistant</h2>
+
+<div id="chatbot">
+  <div id="chat-header">💬 Ask a Question</div>
+  <div id="chat-body"></div>
+  <div id="chat-input">
+    <input type="text" id="userInput" placeholder="Type your question..." />
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<script>
+const faq = [
+  { q: ["what is this", "about platform"], a: "This platform helps you get training, learn skills, and connect with job opportunities." },
+  { q: ["who can register"], a: "Young people aged 18 to 25 who want skills training and jobs can register." },
+  { q: ["free", "fees"], a: "Yes, registration and participation are completely free." },
+  { q: ["after register"], a: "Our team reviews your details and contacts you for the next steps." },
+  { q: ["training", "courses"], a: "We offer Retail, IT Support, Healthcare, Hospitality and more job-focused training." },
+  { q: ["get job", "placement"], a: "You receive training, interview prep, and job matching support." },
+  { q: ["miss session"], a: "Please inform your coordinator. Regular attendance is important." },
+  { q: ["documents"], a: "Yes, basic ID or education documents may be needed." },
+  { q: ["data safe"], a: "Yes, your data is secure and used only for training and placement." },
+  { q: ["which course"], a: "Our team will guide you based on your interests and local job demand." },
+  { q: ["duration"], a: "Training length depends on the course but is designed to be job-ready quickly." },
+  { q: ["guarantee job"], a: "We can’t guarantee a job, but we strongly support your placement journey." },
+  { q: ["contact"], a: "You can contact your coordinator or use the contact details on the site." }
+];
+
+document.getElementById("chat-header").onclick = () => {
+  const body = document.getElementById("chat-body");
+  const input = document.getElementById("chat-input");
+  body.style.display = body.style.display==="block"?"none":"block";
+  input.style.display = input.style.display==="flex"?"none":"flex";
+};
+
+function sendMessage(){
+  const input = document.getElementById("userInput");
+  const text = input.value.trim().toLowerCase();
+  if(!text) return;
+
+  addMessage(text,"user");
+  input.value="";
+
+  let response="Sorry, I didn’t understand. Please try asking in a different way.";
+  faq.forEach(item=>{
+    if(item.q.some(k=>text.includes(k))) response=item.a;
+  });
+
+  setTimeout(()=>addMessage(response,"bot"),400);
+}
+
+function addMessage(text,type){
+  const msg=document.createElement("div");
+  msg.className="message";
+
+  const bubble=document.createElement("div");
+  bubble.className = type==="user" ? "user-bubble" : "bot-bubble";
+  bubble.textContent=text;
+
+  msg.appendChild(bubble);
+  document.getElementById("chat-body").appendChild(msg);
+  document.getElementById("chat-body").scrollTop = document.getElementById("chat-body").scrollHeight;
+}
+</script>
+
+</body>
+</html>
